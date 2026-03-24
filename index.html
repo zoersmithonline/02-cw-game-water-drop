@@ -9,7 +9,13 @@
 <body>
     <div class="game-wrapper">
         <h1 class="game-title">Water Drop</h1>
-        <p class="game-tagline">Catch the good drops in the bucket!</p>
+        <p class="game-tagline">Catch the good drops in the bucket to earn points!</p>
+        <p class="game-tagline">Avoid the dirty water!</p>
+        <div class="difficulty-selector">
+            <button id="difficulty-easy" class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button id="difficulty-medium" class="difficulty-btn" data-difficulty="medium">Medium</button>
+            <button id="difficulty-hard" class="difficulty-btn" data-difficulty="hard">Hard</button>
+        </div>
         <div class="score-panel">
             <div class="score">Score: <span id="score">0</span></div>
             <div class="timer">Time: <span id="time">30</span>s</div>
@@ -17,11 +23,17 @@
         </div>
         <div id="game-container">
             <img id="bucket" src="img/water-can-transparent.png" alt="Bucket" title="Drag left & right" />
+
             <div id="congrats-message" class="congrats hidden">
                 <span id="congrats-text">Congratulations! You scored over 30 points!</span>
                 <button id="congrats-clear-btn">Clear</button>
             </div>
+            
         </div>
+        <footer class="game-footer">
+            <p>Support clean water access: <a href="https://www.charitywater.org/" target="_blank" rel="noopener noreferrer">charity:water</a></p>
+            <p>Donate now: <a href="https://www.charitywater.org/donate/the-spring" target="_blank" rel="noopener noreferrer">https://www.charitywater.org/donate/the-spring</a></p>
+        </footer>
     </div>
     <script src="script.js"></script>
 </body>

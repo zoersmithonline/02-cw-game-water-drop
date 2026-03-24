@@ -6,6 +6,8 @@ let collisionChecker;
 let timeLeft = 30;
 let score = 0;
 let congratsTimeout;
+let selectedDifficulty = null;
+let winThreshold = 20;
 
 const scoreEl = document.getElementById("score");
 const timeEl = document.getElementById("time");
@@ -19,6 +21,32 @@ let dragOffsetX = 0;
 // Start button
 document.getElementById("start-btn").addEventListener("click", startGame);
 congratsClearBtn.addEventListener("click", hideCongrats);
+
+// Difficulty button handlers
+document.querySelectorAll(".difficulty-btn").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    // Remove selected class from all buttons
+    document.querySelectorAll(".difficulty-btn").forEach((b) => {
+      b.classList.remove("selected");
+    });
+    // Add selected class to clicked button
+    e.target.classList.add("selected");
+    selectedDifficulty = e.target.dataset.difficulty;
+    
+    // Set win threshold based on difficulty
+    switch (selectedDifficulty) {
+      case "easy":
+        winThreshold = 25;
+        break;
+      case "medium":
+        winThreshold = 20;
+        break;
+      case "hard":
+        winThreshold = 15;
+        break;
+    }
+  });
+});
 
 // Bucket drag handlers
 bucket.addEventListener("pointerdown", (e) => {
@@ -55,6 +83,10 @@ bucket.addEventListener("pointerleave", () => {
 
 function startGame() {
   if (gameRunning) return;
+  if (!selectedDifficulty) {
+    alert("Please select a difficulty level first!");
+    return;
+  }
   gameRunning = true;
 
   timeLeft = 30;
@@ -67,7 +99,7 @@ function startGame() {
   // position bucket center (so it can extend past edges)
   const bucketWidth = bucket.offsetWidth;
   bucket.style.left = `${(gameContainer.offsetWidth - bucketWidth) / 2}px`;
-  bucket.style.bottom = "8px";
+  bucket.style.bottom = "-40px";
   bucket.style.transform = "none";
 
   dropMaker = setInterval(createDrop, 800);
@@ -94,13 +126,27 @@ function endGame() {
   timeEl.textContent = timeLeft;
   document.getElementById("start-btn").textContent = "Start Game";
 
-  if (score > 25) {
+  if (score >= winThreshold) {
     showCongrats();
+  } else {
+    showTryAgain();
   }
 }
 
 function showCongrats() {
+  const message = `Congratulations! You scored ${score} points and won on ${selectedDifficulty.charAt(0).toUpperCase() + selectedDifficulty.slice(1)} mode!`;
+  document.getElementById("congrats-text").textContent = message;
   congratsMessage.classList.remove("hidden");
+  congratsMessage.classList.remove("try-again");
+  clearTimeout(congratsTimeout);
+  congratsTimeout = setTimeout(hideCongrats, 5000);
+}
+
+function showTryAgain() {
+  const message = `You scored ${score} points. Better luck next time! You needed ${winThreshold} points to win on ${selectedDifficulty.charAt(0).toUpperCase() + selectedDifficulty.slice(1)} mode.`;
+  document.getElementById("congrats-text").textContent = message;
+  congratsMessage.classList.remove("hidden");
+  congratsMessage.classList.add("try-again");
   clearTimeout(congratsTimeout);
   congratsTimeout = setTimeout(hideCongrats, 5000);
 }
@@ -127,12 +173,25 @@ function createDrop() {
 
   const xPosition = Math.random() * (gameContainer.offsetWidth - size);
   drop.style.left = `${xPosition}px`;
-  drop.style.top = `-40px`;
+  drop.style.top = `0px`;
 
   // As time goes down, drop fall gets faster (shorter duration)
   const elapsed = 30 - timeLeft;
-  const minDuration = 1.2;
-  const maxDuration = 4;
+  let minDuration = 1.2;
+  let maxDuration = 4;
+  
+  // Adjust base speeds based on difficulty
+  if (selectedDifficulty === "easy") {
+    minDuration = 1.8;
+    maxDuration = 5;
+  } else if (selectedDifficulty === "medium") {
+    minDuration = 1.2;
+    maxDuration = 4;
+  } else if (selectedDifficulty === "hard") {
+    minDuration = 0.8;
+    maxDuration = 2.5;
+  }
+  
   const duration = Math.max(minDuration, maxDuration - (elapsed / 30) * 2.5);
   drop.style.animationDuration = `${duration}s`;
 

@@ -44,11 +44,34 @@ body {
     display: flex;
     justify-content: space-between;  /* Space between score and button */
     align-items: center;
-    width: 800px;
-    padding: 10px;
+    width: 100%;
+    max-width: 600px;
+    padding: 8px;
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.game-footer {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    font-size: 13px;
+    color: #333;
+}
+
+.game-footer a {
+    color: #1f78d1;
+    text-decoration: none;
+}
+
+.game-footer a:hover {
+    text-decoration: underline;
 }
 
 .timer {
@@ -58,13 +81,14 @@ body {
 }
 
 #game-container {
-    width: 800px;
-    height: 600px;
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
     background-color: #e6f7ff;
     border: 2px solid #333;
     border-radius: 8px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 #congrats-message {
@@ -98,6 +122,12 @@ body {
     display: none;
 }
 
+.congrats.try-again {
+    background: rgba(255, 220, 220, 0.95);
+    border: 2px solid #ff9999;
+    color: #8b3a3a;
+}
+
 .congrats button {
     padding: 8px 14px;
     background: #4caf50;
@@ -109,13 +139,21 @@ body {
     font-size: 0.95rem;
 }
 
+.congrats.try-again button {
+    background: #ff6b6b;
+}
+
+.congrats.try-again button:hover {
+    background: #cc5555;
+}
+
 .congrats button:hover {
     background: #3c8a41;
 }
 
 #bucket {
     position: absolute;
-    bottom: 8px;
+    bottom: -40px;
     left: 50%;
     transform: translateX(-50%);
     width: 200px;
@@ -132,7 +170,7 @@ body {
 
 #start-btn {
     padding: 8px 16px;
-    background-color: #4CAF50;
+    background-color: #FFC907;
     color: white;
     border: none;
     border-radius: 4px;
@@ -141,7 +179,7 @@ body {
 }
 
 #start-btn:hover {
-    background-color: #45a049;
+    background-color: #d7a902;
 }
 
 .score {
@@ -187,22 +225,113 @@ body {
     text-align: center;
 }
 
+.difficulty-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.difficulty-btn {
+    padding: 10px 20px;
+    background-color: #f0f0f0;
+    color: #333;
+    border: 2px solid #999;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.difficulty-btn:hover {
+    background-color: #e0e0e0;
+    border-color: #666;
+}
+
+.difficulty-btn.selected {
+    background-color: #FFC907;
+    color: white;
+    border-color: #d7a902;
+}
+
 @keyframes dropFall {
     from {
-        transform: translateY(-20px);
+        transform: translateY(0);
     }
     to {
-        transform: translateY(600px);
+        transform: translateY(400px);
     }
 }
 
 @media (max-width: 850px) {
-    .game-wrapper, .score-panel, #game-container {
+    .game-wrapper {
+        gap: 15px;
+    }
+    
+    .score-panel, #game-container, .game-footer {
         width: 95vw;
+        max-width: none;
     }
     
     #game-container {
-        height: 70vh;
+        height: 50vh;
+        min-height: 350px;
+    }
+    
+    .game-title {
+        font-size: 36px;
+    }
+    
+    .game-tagline {
+        font-size: 16px;
+    }
+    
+    .timer, .score {
+        font-size: 20px;
+    }
+    
+    .difficulty-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .game-footer {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-wrapper {
+        gap: 12px;
+    }
+    
+    #game-container {
+        height: 45vh;
+        min-height: 300px;
+    }
+    
+    .game-title {
+        font-size: 32px;
+    }
+    
+    .game-tagline {
+        font-size: 15px;
+    }
+    
+    .timer, .score {
+        font-size: 18px;
+    }
+    
+    .difficulty-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .game-footer {
+        font-size: 12px;
+        padding: 6px 10px;
     }
 }
 
